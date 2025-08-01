@@ -1,0 +1,25 @@
+{
+  "name": "flutter-syncx-snippets",
+  "displayName": "syncx-snippets",
+  "description": "Flutter SyncX snippets for VS Code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sidha6th/syncx-vs-snippets.git"
+  },
+  "license": "MIT",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "dart",
+        "path": "./snippets/snippets.code-snippets"
+      }
+    ]
+  }
+}

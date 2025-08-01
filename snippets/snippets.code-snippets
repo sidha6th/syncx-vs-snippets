@@ -1,0 +1,107 @@
+{
+    "Syncx Notifier Class": {
+        "prefix": "snt",
+        "body": [
+            "import 'package:syncx/syncx.dart';",
+            "",
+            "class ${1:NotifierName} extends Notifier<${2:StateType}> {",
+            "  ${1:NotifierName}(super.state);",
+            "",
+            "  @override",
+            "  void onInit() {",
+            "    ${3:// Initialize if needed}",
+            "    super.onInit();",
+            "  }",
+            "",
+            "  ${4:// Add your methods here}",
+            "}"
+        ],
+        "description": "Create a Notifier class with syncx"
+    },
+    "Syncx Async Notifier Class": {
+        "prefix": "sant",
+        "body": [
+            "import 'package:syncx/syncx.dart';",
+            "",
+            "class ${1:NotifierName} extends AsyncNotifier<${2:StateType}> {",
+            "  ${1:NotifierName}(super.state);",
+            "",
+            "  @override",
+            "  Future<AsyncState<${2:StateType}>> onInit() async {",
+            "",
+            "",
+            "  }",
+            "",
+            "}"
+        ],
+        "description": "Create an AsyncNotifier class with syncx"
+    },
+    "Syncx context.read": {
+        "prefix": "sre",
+        "body": [
+            "context.read<${1:Notifier}>().${2:methodName}();"
+        ],
+        "description": "Read notifier from context and call method"
+    },
+    "Syncx Async Listener Widget": {
+        "prefix": "sanl",
+        "body": [
+            "AsyncNotifierListener<${1:Notifier}, ${2:StateType}>(",
+            "  dataListener: (data) {",
+            "    ${3:// Handle data changes here}",
+            "  },",
+            "  child: ${4:child},",
+            ")"
+        ],
+        "description": "Widget to listen to AsyncNotifier state changes using syncx"
+    },
+    "Syncx Async Notifier Builder": {
+        "prefix": "sanb",
+        "body": [
+            "AsyncNotifierBuilder<${1:Notifier}, ${2:StateType}>(",
+            "  dataBuilder: (data) {",
+            "    ${3:// Build your widget based on async state here}",
+            "  },",
+            ")"
+        ],
+        "description": "Widget to build UI based on AsyncNotifier state using syncx"
+    },
+    "Syncx Complete Page Template": {
+        "prefix": "stmplt",
+        "body": [
+            "import 'package:flutter/material.dart';",
+            "import 'package:syncx/syncx.dart';",
+            "import 'notifier/${1:notifier_name}_notifier.dart';",
+            "",
+            "class ${2:PageName} extends StatelessWidget {",
+            "  const ${2:PageName}({super.key});",
+            "",
+            "  @override",
+            "  Widget build(BuildContext context) {",
+            "    return NotifierRegister(",
+            "      create: (_) => ${3:NotifierName}(${4:initialState}),",
+            "      builder: (context, child) {",
+            "        return Scaffold(",
+            "          appBar: AppBar(title: const Text('${5:Page Title}')),",
+            "          body: Padding(",
+            "            padding: const EdgeInsets.all(16.0),",
+            "            child: Column(",
+            "              children: [",
+            "                NotifierBuilder<${3:NotifierName}, ${6:StateType}>(",
+            "                  builder: (context, state) {",
+            "                    return ${7:// Your widget here};",
+            "                  },",
+            "                ),",
+            "                ${8:// More widgets}",
+            "              ],",
+            "            ),",
+            "          ),",
+            "        );",
+            "      },",
+            "    );",
+            "  }",
+            "}"
+        ],
+        "description": "Complete syncx page template with NotifierRegister and NotifierBuilder"
+    }
+}
